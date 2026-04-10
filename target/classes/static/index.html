@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Finance Smart Advisor — Track income, expenses, budgets, and generate financial reports.">
+    <title>Personal Finance Smart Advisor</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ===== Sidebar Navigation ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>
+                <span class="logo-icon">💰</span>
+                <span>Finance Advisor</span>
+            </h1>
+            <p>Smart money management</p>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" onclick="showPage('add-transaction')" id="nav-add-transaction">
+                <span class="nav-icon">➕</span>
+                <span>Add Transaction</span>
+            </button>
+            <button class="nav-item" onclick="showPage('transactions')" id="nav-transactions">
+                <span class="nav-icon">📋</span>
+                <span>Transactions</span>
+            </button>
+            <button class="nav-item" onclick="showPage('budget')" id="nav-budget">
+                <span class="nav-icon">🎯</span>
+                <span>Set Budget</span>
+            </button>
+            <button class="nav-item" onclick="showPage('report')" id="nav-report">
+                <span class="nav-icon">📈</span>
+                <span>View Report</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- ===== Main Content ===== -->
+    <main class="main-content">
+
+        <!-- ======== DASHBOARD ======== -->
+        <section class="page-section active" id="page-dashboard">
+            <div class="page-header">
+                <h2>Dashboard</h2>
+                <p>Overview of your financial health this month</p>
+            </div>
+
+            <div class="stats-grid" id="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon income">💵</div>
+                    <div class="stat-info">
+                        <h3>Total Income</h3>
+                        <div class="stat-value" id="dash-income">₹0.00</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon expense">🛒</div>
+                    <div class="stat-info">
+                        <h3>Total Expense</h3>
+                        <div class="stat-value" id="dash-expense">₹0.00</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon savings">🏦</div>
+                    <div class="stat-info">
+                        <h3>Net Savings</h3>
+                        <div class="stat-value" id="dash-savings">₹0.00</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon budget">🎯</div>
+                    <div class="stat-info">
+                        <h3>Budget Limit</h3>
+                        <div class="stat-value" id="dash-budget">₹0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Alerts -->
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-title">Recent Alerts</div>
+                <div id="dashboard-alerts">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔔</div>
+                        <p>No alerts yet. Set a budget to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="card-title">Recent Transactions</div>
+                <div id="dashboard-recent-txns">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>No transactions recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== ADD TRANSACTION ======== -->
+        <section class="page-section" id="page-add-transaction">
+            <div class="page-header">
+                <h2>Add Transaction</h2>
+                <p>Record a new income or expense entry</p>
+            </div>
+
+            <div class="card" style="max-width: 640px;">
+                <form id="transaction-form" onsubmit="handleAddTransaction(event)">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="txn-desc">Description</label>
+                            <input type="text" id="txn-desc" placeholder="e.g. Freelance payment" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="txn-amount">Amount (₹)</label>
+                            <input type="number" id="txn-amount" placeholder="0.00" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="txn-type">Type</label>
+                            <select id="txn-type" required>
+                                <option value="">Select type</option>
+                                <option value="INCOME">Income</option>
+                                <option value="EXPENSE">Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="txn-category">Category</label>
+                            <select id="txn-category" required>
+                                <option value="">Select category</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="txn-date">Date</label>
+                            <input type="date" id="txn-date" required>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 12px;">
+                        <button type="submit" class="btn btn-primary">💾 Add Transaction</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ======== VIEW TRANSACTIONS ======== -->
+        <section class="page-section" id="page-transactions">
+            <div class="page-header">
+                <h2>All Transactions</h2>
+                <p>Browse and review your recorded transactions</p>
+            </div>
+
+            <div class="card">
+                <div id="transactions-table">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>No transactions found.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== SET BUDGET ======== -->
+        <section class="page-section" id="page-budget">
+            <div class="page-header">
+                <h2>Set Monthly Budget</h2>
+                <p>Define your spending limit for a month</p>
+            </div>
+
+            <div class="card" style="max-width: 480px; margin-bottom: 24px;">
+                <form id="budget-form" onsubmit="handleSetBudget(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="budget-month">Month</label>
+                            <select id="budget-month" required>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget-year">Year</label>
+                            <input type="number" id="budget-year" value="2026" min="2020" max="2100" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="budget-limit">Budget Limit (₹)</label>
+                            <input type="number" id="budget-limit" placeholder="e.g. 50000" step="0.01" min="1" required>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">🎯 Set Budget</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- All budgets -->
+            <div class="card">
+                <div class="card-title">All Budgets</div>
+                <div id="budgets-table">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎯</div>
+                        <p>No budgets set yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== VIEW REPORT ======== -->
+        <section class="page-section" id="page-report">
+            <div class="page-header">
+                <h2>Monthly Report</h2>
+                <p>Generate a financial summary for any month</p>
+            </div>
+
+            <div class="card" style="max-width: 480px; margin-bottom: 24px;">
+                <form id="report-form" onsubmit="handleGenerateReport(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="report-month">Month</label>
+                            <select id="report-month" required>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="report-year">Year</label>
+                            <input type="number" id="report-year" value="2026" min="2020" max="2100" required>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">📈 Generate Report</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="report-result" style="display: none;">
+                <div class="card report-card">
+                    <div class="card-title">Financial Report</div>
+                    <div class="report-stats" id="report-stats"></div>
+                    <div class="report-summary" id="report-summary"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

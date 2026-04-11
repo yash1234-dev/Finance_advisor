@@ -3,6 +3,7 @@ package com.financeadvisor.service;
 import com.financeadvisor.model.Alert;
 import com.financeadvisor.repository.AlertRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -26,5 +27,11 @@ public class NotificationService {
     /** Get alerts for a specific month. */
     public List<Alert> getAlertsByMonth(int month, int year) {
         return alertRepository.findByMonthAndYear(month, year);
+    }
+
+    /** Clear all alerts for a month (called when budget limit is updated). */
+    @Transactional
+    public void clearAlertsForMonth(int month, int year) {
+        alertRepository.deleteByMonthAndYear(month, year);
     }
 }

@@ -14,4 +14,7 @@ public interface AlertRepository extends JpaRepository<Alert, Long> {
 
     /** Find all alerts for a given month and year. */
     List<Alert> findByMonthAndYear(Integer month, Integer year);
+
+    /** Delete all alerts for a given month and year (used when budget is updated). */
+    void deleteByMonthAndYear(Integer month, Integer year);
 }

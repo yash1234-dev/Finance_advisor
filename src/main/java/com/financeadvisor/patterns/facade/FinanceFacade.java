@@ -64,8 +64,22 @@ public class FinanceFacade {
 
     // ===== Budget Operations =====
 
+    /**
+     * Set/update a budget and re-evaluate alerts against the new limit.
+     * Facade coordinates: clear stale alerts → save budget → recheck spending.
+     */
     public Budget setBudget(BudgetDTO dto) {
-        return budgetService.setBudget(dto);
+        // 1. Clear old alerts that were based on the previous limit
+        notificationService.clearAlertsForMonth(dto.getMonth(), dto.getYear());
+
+        // 2. Save the new/updated budget
+        Budget budget = budgetService.setBudget(dto);
+
+        // 3. Re-evaluate current spending against the new limit
+        Double totalExpense = transactionService.getTotalExpenseForMonth(dto.getMonth(), dto.getYear());
+        budgetService.updateSpending(dto.getMonth(), dto.getYear(), totalExpense);
+
+        return budget;
     }
 
     public Optional<Budget> getBudget(int month, int year) {
